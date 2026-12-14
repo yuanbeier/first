@@ -31,14 +31,14 @@
 - [x] 4.1 根仓库分支改名并配置 origin：在根目录运行 `git branch -m main`、`git remote add origin https://github.com/yuanbeier/first.git`；验证 `git branch --show-current` 输出 `main`、`git remote -v` 显示指定 URL。
 - [x] 4.2 创建根 `.gitmodules` 并登记两个 gitlink：写入 `frontend`（path `frontend`，url `https://github.com/yuanbeier/first_frontend.git`）与 `backend`（path `backend`，url `https://github.com/yuanbeier/first_backend.git`）条目，执行 `git add frontend backend .gitmodules`；验证 `git ls-files --stage frontend backend` 两行模式均为 `160000`，且 SHA 分别等于 `git -C frontend rev-parse HEAD` 与 `git -C backend rev-parse HEAD`。
 - [x] 4.3 收纳子仓库 gitdir：运行 `git submodule absorbgitdirs frontend backend` 后执行 `git submodule init frontend backend` 注册子模块配置；验证 `git submodule status` 两行均以提交 SHA 开头且无 `-` 前缀（显示 `(heads/main)`），`Get-Content frontend/.git` 与 `Get-Content backend/.git` 首行均为 `gitdir: ../.git/modules/...`。
-- [ ] 4.4 根仓库首次提交：`git add .`、`git commit -m "chore: upgrade to AIWorkSpace workspace with frontend/backend submodules"`；验证 `git status --short` 为空、`git log --oneline -1` 有提交、`git submodule status` 正常显示两个子模块。
-- [ ] 4.5 推送根仓库：`git push -u origin main`（经代理执行）；验证 `git ls-remote https://github.com/yuanbeier/first.git` 输出 `refs/heads/main` 且 SHA 与 `git rev-parse HEAD` 一致。
+- [x] 4.4 根仓库首次提交：`git add .`、`git commit -m "chore: upgrade to AIWorkSpace workspace with frontend/backend submodules"`；验证 `git status --short` 为空、`git log --oneline -1` 有提交、`git submodule status` 正常显示两个子模块。
+- [x] 4.5 推送根仓库：`git push -u origin main`（经代理执行）；验证 `git ls-remote https://github.com/yuanbeier/first.git` 输出 `refs/heads/main` 且 SHA 与 `git rev-parse HEAD` 一致。
 
 ## 5. 集成验证
 
-- [ ] 5.1 submodule 结构与配置集成检查：运行 `git submodule status`、`git ls-files --stage frontend backend`、`git config -f .gitmodules --get-regexp '^submodule\..*\.(path|url)$'`；预期两个子模块均为已初始化状态（无 `-` 前缀）、gitlink 模式为 `160000`、path/url 与 design D1/D2 一致。
-- [ ] 5.2 前端测试与构建：在 `frontend/` 运行 `npm run test -- --run` 与 `npm run build`；预期测试全部通过且构建成功。
-- [ ] 5.3 文档一致性检查：运行 `Select-String -Path AGENTS.md,README.md,openspec/config.yaml -Pattern 'my-first-project'` 确认三者不再以 `my-first-project` 作为项目名/定位，且目录地图与实际目录结构一一对应。
+- [x] 5.1 submodule 结构与配置集成检查：运行 `git submodule status`、`git ls-files --stage frontend backend`、`git config -f .gitmodules --get-regexp '^submodule\..*\.(path|url)$'`；预期两个子模块均为已初始化状态（无 `-` 前缀）、gitlink 模式为 `160000`、path/url 与 design D1/D2 一致。
+- [x] 5.2 前端测试与构建：在 `frontend/` 运行 `npm run test -- --run` 与 `npm run build`；预期测试全部通过且构建成功。
+- [x] 5.3 文档一致性检查：运行 `Select-String -Path AGENTS.md,README.md,openspec/config.yaml -Pattern 'my-first-project'` 确认三者不再以 `my-first-project` 作为项目名/定位，且目录地图与实际目录结构一一对应。
 
 ## Workflow follow-up
 
