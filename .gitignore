@@ -1,0 +1,21 @@
+# 依赖与构建产物（未来接入代码后生效）
+node_modules/
+dist/
+build/
+.next/
+coverage/
+target/
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE 本地配置（.qoder 的规则与技能需要共享提交，勿忽略）
+.idea/
+.vscode/

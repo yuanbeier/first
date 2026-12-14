@@ -1,0 +1,61 @@
+schema: spec-driven
+
+context: |
+  本项目是「Harness + OpenSpec + Superpowers」融合的 AI Coding 全栈工作区 AIWorkSpace（本地目录 my-first-project）：根仓库承载协作骨架、OpenSpec 规格与 docker-compose；frontend/ 与 backend/ 是独立 Git 仓库（https://github.com/yuanbeier/first_frontend.git 与 https://github.com/yuanbeier/first_backend.git），以 Git submodule 挂载并在 main 分支独立演进。跨前后端子仓库的行为变更仍在根仓库走完整 OpenSpec change；子仓库内改动需先在子仓库提交推送，再在根仓库提交新的子模块指针。
+  技术栈已确定：后端 Java 21 + Spring Boot 3.5 + Maven Wrapper + MyBatis-Plus + Flyway + PostgreSQL 16（本地 Docker Compose，测试用 Testcontainers）；前端 Vue 3 + TypeScript + Vite + Pinia + Vue Router + Element Plus + Vitest。
+  所有 OpenSpec 工件（proposal / design / specs / tasks）使用中文撰写。
+  规格场景必须使用 WHEN/THEN 描述可验证行为；tasks 遵循 TDD，测试任务先于实现任务，必须先观察测试失败（RED）再写实现。
+  数据库 schema 变更必须通过 Flyway 迁移脚本（backend/src/main/resources/db/migration/V<n>__<描述>.sql）并配套 Testcontainers 迁移测试，禁止隐式建表。
+  任何技术选型与架构决策必须记录在当前 change 的 design.md，并列出备选方案与取舍。
+
+rules:
+  proposal:
+    - 必须包含 In Scope、Out of Scope 与非目标
+    - 变更理由必须关联用户价值
+  design:
+    - 至少列出 2 个备选方案及取舍
+    - 说明对现有 specs 的影响
+  tasks:
+    - 每个任务 2-5 分钟可完成
+    - 每个任务写明目标文件路径与验证方式
+    - 测试任务排在实现任务之前（TDD）
+
+operations:
+  apply:
+    guidance:
+      - 逐任务执行，任务完成立即勾选
+      - 遵循 RED-GREEN-REFACTOR，未观察测试失败不得写实现
+  archive:
+    guidance:
+      - 归档前运行全量测试与校验，并总结规格变化
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
